@@ -21,11 +21,11 @@ function StatusBadge({ value }) {
 
 function SecurityLog({ transferStatus, gatewayStatus, externalApiResponse }) {
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800 sm:p-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-lg font-bold text-slate-950">보안 처리 로그</h2>
-          <p className="mt-1 text-sm leading-6 text-slate-600">
+          <h2 className="text-lg font-bold text-slate-950 dark:text-white">보안 처리 로그</h2>
+          <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
             원본 자료는 차단되고, 비식별화된 자료만 외부 AI API로
             전달됩니다.
           </p>
@@ -33,8 +33,8 @@ function SecurityLog({ transferStatus, gatewayStatus, externalApiResponse }) {
       </div>
 
       <div className="mt-5 grid gap-3 md:grid-cols-3">
-        <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200 dark:bg-slate-800/70 dark:ring-slate-700">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             원본 자료 전송
           </p>
           <div className="mt-3">
@@ -42,8 +42,8 @@ function SecurityLog({ transferStatus, gatewayStatus, externalApiResponse }) {
           </div>
         </div>
 
-        <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200 dark:bg-slate-800/70 dark:ring-slate-700">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             비식별화 자료 전송
           </p>
           <div className="mt-3">
@@ -51,8 +51,8 @@ function SecurityLog({ transferStatus, gatewayStatus, externalApiResponse }) {
           </div>
         </div>
 
-        <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200 dark:bg-slate-800/70 dark:ring-slate-700">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
             Gateway 처리 상태
           </p>
           <div className="mt-3">

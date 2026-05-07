@@ -12,6 +12,7 @@ import { sampleDocuments } from "./data/sampleDocuments.js";
 const DEFAULT_EXTERNAL_RESPONSE = "보안 검사 후 외부 AI API 응답이 표시됩니다.";
 
 function App() {
+  const [isDarkMode, setIsDarkMode] = useState(false);
   const [sourceText, setSourceText] = useState("");
   const [maskedText, setMaskedText] = useState("");
   const [detectedPii, setDetectedPii] = useState([]);
@@ -138,46 +139,51 @@ function App() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-6 text-slate-900 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
-      <div className="mx-auto max-w-7xl space-y-6">
-        <Header />
-        <SecurityFlow />
-
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <OriginalDocumentPanel
-            sourceText={sourceText}
-            onSourceTextChange={handleSourceTextChange}
-            onSampleClick={handleSampleClick}
-            onTxtUpload={handleTxtUpload}
-            onRunCheck={handleRunCheck}
-            onReset={handleReset}
-            isLoading={isLoading}
-            errorMessage={errorMessage}
+    <div className={isDarkMode ? "dark" : ""}>
+      <main className="min-h-screen bg-slate-50 px-4 py-6 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+        <div className="mx-auto max-w-7xl space-y-6">
+          <Header
+            isDarkMode={isDarkMode}
+            onToggleDarkMode={() => setIsDarkMode((current) => !current)}
           />
-          <MaskedDocumentPanel
-            maskedText={maskedText}
+          <SecurityFlow />
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <OriginalDocumentPanel
+              sourceText={sourceText}
+              onSourceTextChange={handleSourceTextChange}
+              onSampleClick={handleSampleClick}
+              onTxtUpload={handleTxtUpload}
+              onRunCheck={handleRunCheck}
+              onReset={handleReset}
+              isLoading={isLoading}
+              errorMessage={errorMessage}
+            />
+            <MaskedDocumentPanel
+              maskedText={maskedText}
+              transferStatus={transferStatus}
+              onSendExternal={handleSendExternal}
+              canSend={Boolean(maskedText)}
+            />
+          </div>
+
+          <SummaryCards
+            riskLevel={riskLevel}
+            detections={detections}
+            detectedPii={detectedPii}
             transferStatus={transferStatus}
-            onSendExternal={handleSendExternal}
-            canSend={Boolean(maskedText)}
+          />
+
+          <DetectionTable detections={detections} />
+
+          <SecurityLog
+            transferStatus={transferStatus}
+            gatewayStatus={gatewayStatus}
+            externalApiResponse={externalApiResponse}
           />
         </div>
-
-        <SummaryCards
-          riskLevel={riskLevel}
-          detections={detections}
-          detectedPii={detectedPii}
-          transferStatus={transferStatus}
-        />
-
-        <DetectionTable detections={detections} />
-
-        <SecurityLog
-          transferStatus={transferStatus}
-          gatewayStatus={gatewayStatus}
-          externalApiResponse={externalApiResponse}
-        />
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }
 

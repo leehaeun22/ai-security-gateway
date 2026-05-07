@@ -15,11 +15,11 @@ function MaskedDocumentPanel({
     "bg-slate-100 text-slate-700 ring-slate-200";
 
   return (
-    <section className="flex min-h-full flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
+    <section className="flex min-h-full flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition-colors duration-200 dark:bg-slate-900 dark:ring-slate-800 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h2 className="text-lg font-bold text-slate-950">비식별화 자료</h2>
-          <p className="mt-1 text-sm leading-6 text-slate-600">
+          <h2 className="text-lg font-bold text-slate-950 dark:text-white">비식별화 자료</h2>
+          <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
             외부 AI API에는 이 자료만 전송됩니다.
           </p>
         </div>
@@ -37,7 +37,7 @@ function MaskedDocumentPanel({
       </div>
 
       <div className="mt-5">
-        <div className="min-h-72 rounded-2xl bg-slate-50 p-4 text-sm leading-6 text-slate-800 shadow-inner ring-1 ring-inset ring-slate-200 lg:min-h-80">
+        <div className="min-h-72 rounded-2xl bg-slate-50 p-4 text-sm leading-6 text-slate-800 shadow-inner ring-1 ring-inset ring-slate-200 dark:bg-slate-950 dark:text-slate-100 dark:ring-slate-700 lg:min-h-80">
           <pre className="whitespace-pre-wrap font-sans">
             {maskedText ||
               "보안 검사 실행 후 비식별화된 자료가 표시됩니다."}
