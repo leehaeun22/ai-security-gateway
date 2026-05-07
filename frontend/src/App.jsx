@@ -5,6 +5,7 @@ import Header from "./components/Header.jsx";
 import MaskedDocumentPanel from "./components/MaskedDocumentPanel.jsx";
 import OriginalDocumentPanel from "./components/OriginalDocumentPanel.jsx";
 import SecurityFlow from "./components/SecurityFlow.jsx";
+import SecurityLog from "./components/SecurityLog.jsx";
 import SummaryCards from "./components/SummaryCards.jsx";
 import { sampleDocuments } from "./data/sampleDocuments.js";
 
@@ -164,6 +165,12 @@ function App() {
         />
 
         <DetectionTable detections={detections} />
+
+        <SecurityLog
+          transferStatus={transferStatus}
+          gatewayStatus={gatewayStatus}
+          externalApiResponse={externalApiResponse}
+        />
       </div>
     </main>
   );
