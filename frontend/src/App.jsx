@@ -1,18 +1,59 @@
+import { useState } from "react";
 import Header from "./components/Header.jsx";
+import OriginalDocumentPanel from "./components/OriginalDocumentPanel.jsx";
 import SecurityFlow from "./components/SecurityFlow.jsx";
 
 function App() {
+  const [sourceText, setSourceText] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSampleClick = () => {
+    setErrorMessage("예시 문서 기능은 6단계에서 연결됩니다.");
+  };
+
+  const handleTxtUpload = () => {
+    setErrorMessage("TXT 파일 업로드 기능은 7단계에서 연결됩니다.");
+  };
+
+  const handleRunCheck = () => {
+    if (!sourceText.trim()) {
+      setErrorMessage("자료를 입력하세요.");
+      return;
+    }
+
+    setIsLoading(false);
+    setErrorMessage("API 보안 검사 기능은 8단계에서 연결됩니다.");
+  };
+
+  const handleReset = () => {
+    setSourceText("");
+    setIsLoading(false);
+    setErrorMessage("");
+  };
+
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-10 text-slate-900 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl space-y-6">
         <Header />
         <SecurityFlow />
 
-        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-          <p className="text-sm font-medium text-slate-600">
-            다음 단계에서 보안 처리 흐름과 문서 비교 패널이 이 영역에
-            추가됩니다.
-          </p>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <OriginalDocumentPanel
+            sourceText={sourceText}
+            onSourceTextChange={setSourceText}
+            onSampleClick={handleSampleClick}
+            onTxtUpload={handleTxtUpload}
+            onRunCheck={handleRunCheck}
+            onReset={handleReset}
+            isLoading={isLoading}
+            errorMessage={errorMessage}
+          />
+          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+            <p className="text-sm font-medium text-slate-600">
+              다음 단계에서 비식별화 자료 패널이 이 영역에 추가됩니다.
+            </p>
+          </div>
         </div>
       </div>
     </main>
