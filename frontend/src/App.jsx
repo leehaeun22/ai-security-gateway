@@ -27,8 +27,36 @@ function App() {
     setErrorMessage("");
   };
 
-  const handleTxtUpload = () => {
-    setErrorMessage("TXT 파일 업로드 기능은 7단계에서 연결됩니다.");
+  const handleTxtUpload = (event) => {
+    const file = event.target.files?.[0];
+
+    if (!file) {
+      return;
+    }
+
+    const isTxtFile =
+      file.type === "text/plain" || file.name.toLowerCase().endsWith(".txt");
+
+    if (!isTxtFile) {
+      setErrorMessage("TXT 파일만 업로드할 수 있습니다.");
+      event.target.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      setSourceText(String(reader.result || ""));
+      setMaskedText("");
+      setTransferStatus("WAITING");
+      setErrorMessage("");
+    };
+
+    reader.onerror = () => {
+      setErrorMessage("TXT 파일을 읽는 중 오류가 발생했습니다.");
+    };
+
+    reader.readAsText(file);
   };
 
   const handleRunCheck = () => {
