@@ -4,6 +4,7 @@ import Header from "./components/Header.jsx";
 import MaskedDocumentPanel from "./components/MaskedDocumentPanel.jsx";
 import OriginalDocumentPanel from "./components/OriginalDocumentPanel.jsx";
 import SecurityFlow from "./components/SecurityFlow.jsx";
+import SummaryCards from "./components/SummaryCards.jsx";
 import { sampleDocuments } from "./data/sampleDocuments.js";
 
 function App() {
@@ -153,6 +154,13 @@ function App() {
             canSend={Boolean(maskedText)}
           />
         </div>
+
+        <SummaryCards
+          riskLevel={riskLevel}
+          detections={detections}
+          detectedPii={detectedPii}
+          transferStatus={transferStatus}
+        />
       </div>
     </main>
   );
