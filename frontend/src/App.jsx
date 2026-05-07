@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { filterText } from "./api/gatewayApi.js";
 import DetectionTable from "./components/DetectionTable.jsx";
 import Header from "./components/Header.jsx";
@@ -25,6 +25,10 @@ function App() {
   const [gatewayStatus, setGatewayStatus] = useState("READY");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", isDarkMode);
+  }, [isDarkMode]);
 
   const resetResults = () => {
     setMaskedText("");
@@ -139,7 +143,7 @@ function App() {
   };
 
   return (
-    <div className={isDarkMode ? "dark" : ""}>
+    <div>
       <main className="min-h-screen bg-slate-50 px-4 py-6 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
         <div className="mx-auto max-w-7xl space-y-6">
           <Header
