@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { filterText } from "./api/gatewayApi.js";
 import Header from "./components/Header.jsx";
 import MaskedDocumentPanel from "./components/MaskedDocumentPanel.jsx";
 import OriginalDocumentPanel from "./components/OriginalDocumentPanel.jsx";
@@ -8,7 +9,14 @@ import { sampleDocuments } from "./data/sampleDocuments.js";
 function App() {
   const [sourceText, setSourceText] = useState("");
   const [maskedText, setMaskedText] = useState("");
+  const [detectedPii, setDetectedPii] = useState([]);
+  const [detections, setDetections] = useState([]);
+  const [riskLevel, setRiskLevel] = useState("NONE");
+  const [externalApiResponse, setExternalApiResponse] = useState(
+    "보안 검사 후 외부 AI API 응답이 표시됩니다.",
+  );
   const [transferStatus, setTransferStatus] = useState("WAITING");
+  const [gatewayStatus, setGatewayStatus] = useState("READY");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -23,7 +31,12 @@ function App() {
 
     setSourceText(selectedDocument.content);
     setMaskedText("");
+    setDetectedPii([]);
+    setDetections([]);
+    setRiskLevel("NONE");
+    setExternalApiResponse("보안 검사 후 외부 AI API 응답이 표시됩니다.");
     setTransferStatus("WAITING");
+    setGatewayStatus("READY");
     setErrorMessage("");
   };
 
@@ -48,7 +61,12 @@ function App() {
     reader.onload = () => {
       setSourceText(String(reader.result || ""));
       setMaskedText("");
+      setDetectedPii([]);
+      setDetections([]);
+      setRiskLevel("NONE");
+      setExternalApiResponse("보안 검사 후 외부 AI API 응답이 표시됩니다.");
       setTransferStatus("WAITING");
+      setGatewayStatus("READY");
       setErrorMessage("");
     };
 
@@ -59,20 +77,48 @@ function App() {
     reader.readAsText(file);
   };
 
-  const handleRunCheck = () => {
+  const handleRunCheck = async () => {
     if (!sourceText.trim()) {
       setErrorMessage("자료를 입력하세요.");
       return;
     }
 
-    setIsLoading(false);
-    setErrorMessage("API 보안 검사 기능은 8단계에서 연결됩니다.");
+    setIsLoading(true);
+    setGatewayStatus("SCANNING");
+    setErrorMessage("");
+
+    try {
+      const result = await filterText(sourceText);
+
+      setMaskedText(result.masked_text || "");
+      setDetectedPii(result.detected_pii || []);
+      setDetections(result.detections || []);
+      setRiskLevel(result.risk_level || "NONE");
+      setExternalApiResponse(
+        result.external_api_response ||
+          "보안 검사 후 외부 AI API 응답이 표시됩니다.",
+      );
+      setTransferStatus("READY");
+      setGatewayStatus("MASKED");
+    } catch {
+      setGatewayStatus("ERROR");
+      setErrorMessage(
+        "보안 검사 중 오류가 발생했습니다. 백엔드 서버가 실행 중인지 확인하세요.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleReset = () => {
     setSourceText("");
     setMaskedText("");
+    setDetectedPii([]);
+    setDetections([]);
+    setRiskLevel("NONE");
+    setExternalApiResponse("보안 검사 후 외부 AI API 응답이 표시됩니다.");
     setTransferStatus("WAITING");
+    setGatewayStatus("READY");
     setIsLoading(false);
     setErrorMessage("");
   };
