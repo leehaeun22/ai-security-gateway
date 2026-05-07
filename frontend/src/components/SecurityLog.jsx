@@ -9,7 +9,8 @@ const statusStyles = {
 };
 
 function StatusBadge({ value }) {
-  const style = statusStyles[value] || "bg-slate-100 text-slate-700 ring-slate-200";
+  const style =
+    statusStyles[value] || "bg-slate-100 text-slate-700 ring-slate-200";
 
   return (
     <span className={`rounded-full px-3 py-1 text-xs font-bold ring-1 ${style}`}>
@@ -20,7 +21,7 @@ function StatusBadge({ value }) {
 
 function SecurityLog({ transferStatus, gatewayStatus, externalApiResponse }) {
   return (
-    <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+    <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-lg font-bold text-slate-950">보안 처리 로그</h2>

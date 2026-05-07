@@ -10,7 +10,7 @@ function SummaryCards({ riskLevel, detections, detectedPii, transferStatus }) {
 
   return (
     <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <article className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+      <article className="min-h-36 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
         <p className="text-sm font-semibold text-slate-500">
           데이터 유출 위험도
         </p>
@@ -25,7 +25,7 @@ function SummaryCards({ riskLevel, detections, detectedPii, transferStatus }) {
         </div>
       </article>
 
-      <article className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+      <article className="min-h-36 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
         <p className="text-sm font-semibold text-slate-500">
           탐지된 PII 개수
         </p>
@@ -34,7 +34,7 @@ function SummaryCards({ riskLevel, detections, detectedPii, transferStatus }) {
         </p>
       </article>
 
-      <article className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+      <article className="min-h-36 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
         <p className="text-sm font-semibold text-slate-500">탐지 유형</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {uniqueTypes.length ? (
@@ -54,7 +54,7 @@ function SummaryCards({ riskLevel, detections, detectedPii, transferStatus }) {
         </div>
       </article>
 
-      <article className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+      <article className="min-h-36 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
         <p className="text-sm font-semibold text-slate-500">외부 전송 상태</p>
         <div className="mt-3 space-y-2 text-sm">
           <p className="flex items-center justify-between gap-3">

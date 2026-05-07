@@ -11,7 +11,7 @@ function OriginalDocumentPanel({
   errorMessage,
 }) {
   return (
-    <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+    <section className="flex min-h-full flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h2 className="text-lg font-bold text-slate-950">내부 원본 자료</h2>
@@ -42,7 +42,7 @@ function OriginalDocumentPanel({
           value={sourceText}
           onChange={(event) => onSourceTextChange(event.target.value)}
           placeholder="기업 내부 문서, 고객 상담 기록, 회의록 등을 입력하세요."
-          className="mt-2 min-h-72 w-full resize-y rounded-2xl border-0 bg-slate-50 p-4 text-sm leading-6 text-slate-900 shadow-inner ring-1 ring-inset ring-slate-200 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="mt-2 min-h-72 w-full resize-y rounded-2xl border-0 bg-slate-50 p-4 text-sm leading-6 text-slate-900 shadow-inner ring-1 ring-inset ring-slate-200 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 lg:min-h-80"
         />
       </div>
 
@@ -89,14 +89,14 @@ function OriginalDocumentPanel({
           type="button"
           onClick={onRunCheck}
           disabled={isLoading}
-          className="inline-flex items-center justify-center rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="inline-flex w-full items-center justify-center rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300 sm:w-auto"
         >
           {isLoading ? "검사 중..." : "보안 검사 실행"}
         </button>
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center justify-center rounded-2xl bg-white px-5 py-3 text-sm font-bold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50"
+          className="inline-flex w-full items-center justify-center rounded-2xl bg-white px-5 py-3 text-sm font-bold text-slate-700 ring-1 ring-slate-200 transition hover:bg-slate-50 sm:w-auto"
         >
           초기화
         </button>

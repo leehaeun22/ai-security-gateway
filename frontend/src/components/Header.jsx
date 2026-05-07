@@ -7,16 +7,16 @@ const securityBadges = [
 
 function Header() {
   return (
-    <header className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+    <header className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 sm:p-8">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-        <div className="flex gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-sm">
-            <span className="text-2xl font-bold" aria-hidden="true">
+            <span className="text-xl font-bold" aria-hidden="true">
               &#128274;
             </span>
           </div>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-950 sm:text-4xl">
               AI Security Gateway
             </h1>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600 sm:text-base">
@@ -26,7 +26,7 @@ function Header() {
           </div>
         </div>
 
-        <div className="flex shrink-0">
+        <div className="flex shrink-0 lg:justify-end">
           <span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 ring-1 ring-emerald-200">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
             Gateway Active
