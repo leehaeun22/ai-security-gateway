@@ -129,7 +129,13 @@ function App() {
   const handleSendExternal = () => {
     if (!maskedText) {
       setErrorMessage("먼저 보안 검사를 실행하세요.");
+      return;
     }
+
+    setTransferStatus("SENT");
+    setGatewayStatus("SENT");
+    setExternalApiResponse("외부 AI API에는 비식별화된 자료만 전송되었습니다.");
+    setErrorMessage("");
   };
 
   return (
