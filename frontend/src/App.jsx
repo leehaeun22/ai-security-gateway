@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { filterText } from "./api/gatewayApi.js";
+import DetectionTable from "./components/DetectionTable.jsx";
 import Header from "./components/Header.jsx";
 import MaskedDocumentPanel from "./components/MaskedDocumentPanel.jsx";
 import OriginalDocumentPanel from "./components/OriginalDocumentPanel.jsx";
@@ -161,6 +162,8 @@ function App() {
           detectedPii={detectedPii}
           transferStatus={transferStatus}
         />
+
+        <DetectionTable detections={detections} />
       </div>
     </main>
   );
