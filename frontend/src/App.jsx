@@ -9,6 +9,8 @@ import SecurityLog from "./components/SecurityLog.jsx";
 import SummaryCards from "./components/SummaryCards.jsx";
 import { sampleDocuments } from "./data/sampleDocuments.js";
 
+const DEFAULT_EXTERNAL_RESPONSE = "보안 검사 후 외부 AI API 응답이 표시됩니다.";
+
 function App() {
   const [sourceText, setSourceText] = useState("");
   const [maskedText, setMaskedText] = useState("");
@@ -16,12 +18,28 @@ function App() {
   const [detections, setDetections] = useState([]);
   const [riskLevel, setRiskLevel] = useState("NONE");
   const [externalApiResponse, setExternalApiResponse] = useState(
-    "보안 검사 후 외부 AI API 응답이 표시됩니다.",
+    DEFAULT_EXTERNAL_RESPONSE,
   );
   const [transferStatus, setTransferStatus] = useState("WAITING");
   const [gatewayStatus, setGatewayStatus] = useState("READY");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+
+  const resetResults = () => {
+    setMaskedText("");
+    setDetectedPii([]);
+    setDetections([]);
+    setRiskLevel("NONE");
+    setExternalApiResponse(DEFAULT_EXTERNAL_RESPONSE);
+    setTransferStatus("WAITING");
+    setGatewayStatus("READY");
+  };
+
+  const handleSourceTextChange = (value) => {
+    setSourceText(value);
+    resetResults();
+    setErrorMessage("");
+  };
 
   const handleSampleClick = (title) => {
     const selectedDocument = sampleDocuments.find(
@@ -33,13 +51,7 @@ function App() {
     }
 
     setSourceText(selectedDocument.content);
-    setMaskedText("");
-    setDetectedPii([]);
-    setDetections([]);
-    setRiskLevel("NONE");
-    setExternalApiResponse("보안 검사 후 외부 AI API 응답이 표시됩니다.");
-    setTransferStatus("WAITING");
-    setGatewayStatus("READY");
+    resetResults();
     setErrorMessage("");
   };
 
@@ -63,13 +75,7 @@ function App() {
 
     reader.onload = () => {
       setSourceText(String(reader.result || ""));
-      setMaskedText("");
-      setDetectedPii([]);
-      setDetections([]);
-      setRiskLevel("NONE");
-      setExternalApiResponse("보안 검사 후 외부 AI API 응답이 표시됩니다.");
-      setTransferStatus("WAITING");
-      setGatewayStatus("READY");
+      resetResults();
       setErrorMessage("");
     };
 
@@ -98,8 +104,7 @@ function App() {
       setDetections(result.detections || []);
       setRiskLevel(result.risk_level || "NONE");
       setExternalApiResponse(
-        result.external_api_response ||
-          "보안 검사 후 외부 AI API 응답이 표시됩니다.",
+        result.external_api_response || DEFAULT_EXTERNAL_RESPONSE,
       );
       setTransferStatus("READY");
       setGatewayStatus("MASKED");
@@ -115,13 +120,7 @@ function App() {
 
   const handleReset = () => {
     setSourceText("");
-    setMaskedText("");
-    setDetectedPii([]);
-    setDetections([]);
-    setRiskLevel("NONE");
-    setExternalApiResponse("보안 검사 후 외부 AI API 응답이 표시됩니다.");
-    setTransferStatus("WAITING");
-    setGatewayStatus("READY");
+    resetResults();
     setIsLoading(false);
     setErrorMessage("");
   };
@@ -147,7 +146,7 @@ function App() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <OriginalDocumentPanel
             sourceText={sourceText}
-            onSourceTextChange={setSourceText}
+            onSourceTextChange={handleSourceTextChange}
             onSampleClick={handleSampleClick}
             onTxtUpload={handleTxtUpload}
             onRunCheck={handleRunCheck}
