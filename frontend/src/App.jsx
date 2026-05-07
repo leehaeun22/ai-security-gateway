@@ -3,6 +3,7 @@ import Header from "./components/Header.jsx";
 import MaskedDocumentPanel from "./components/MaskedDocumentPanel.jsx";
 import OriginalDocumentPanel from "./components/OriginalDocumentPanel.jsx";
 import SecurityFlow from "./components/SecurityFlow.jsx";
+import { sampleDocuments } from "./data/sampleDocuments.js";
 
 function App() {
   const [sourceText, setSourceText] = useState("");
@@ -11,8 +12,19 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSampleClick = () => {
-    setErrorMessage("예시 문서 기능은 6단계에서 연결됩니다.");
+  const handleSampleClick = (title) => {
+    const selectedDocument = sampleDocuments.find(
+      (document) => document.title === title,
+    );
+
+    if (!selectedDocument) {
+      return;
+    }
+
+    setSourceText(selectedDocument.content);
+    setMaskedText("");
+    setTransferStatus("WAITING");
+    setErrorMessage("");
   };
 
   const handleTxtUpload = () => {
