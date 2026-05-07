@@ -1,10 +1,13 @@
 import { useState } from "react";
 import Header from "./components/Header.jsx";
+import MaskedDocumentPanel from "./components/MaskedDocumentPanel.jsx";
 import OriginalDocumentPanel from "./components/OriginalDocumentPanel.jsx";
 import SecurityFlow from "./components/SecurityFlow.jsx";
 
 function App() {
   const [sourceText, setSourceText] = useState("");
+  const [maskedText, setMaskedText] = useState("");
+  const [transferStatus, setTransferStatus] = useState("WAITING");
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -28,8 +31,16 @@ function App() {
 
   const handleReset = () => {
     setSourceText("");
+    setMaskedText("");
+    setTransferStatus("WAITING");
     setIsLoading(false);
     setErrorMessage("");
+  };
+
+  const handleSendExternal = () => {
+    if (!maskedText) {
+      setErrorMessage("먼저 보안 검사를 실행하세요.");
+    }
   };
 
   return (
@@ -49,11 +60,12 @@ function App() {
             isLoading={isLoading}
             errorMessage={errorMessage}
           />
-          <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-            <p className="text-sm font-medium text-slate-600">
-              다음 단계에서 비식별화 자료 패널이 이 영역에 추가됩니다.
-            </p>
-          </div>
+          <MaskedDocumentPanel
+            maskedText={maskedText}
+            transferStatus={transferStatus}
+            onSendExternal={handleSendExternal}
+            canSend={Boolean(maskedText)}
+          />
         </div>
       </div>
     </main>
